@@ -406,5 +406,50 @@
       }
     ],
     "urlSlug": "selective-excitation-of-superconducting-qubits-with-a-shared-control-line-through-pulse-shaping"
+  },
+  {
+    "slug": "peq",
+    "arxivId": "2611.17941v1",
+    "url": "https://arxiv.org/html/2611.17941v1",
+    "retrieved": "2026-11-16",
+    "snapshot": "sources/peq.html",
+    "snapshotSha256": "997211b120985712f0a113504a76b2ad2a52b40486d2cd32cc21b1e3a678945d",
+    "originalHtmlSha256": "d7058c11bedbee45146bccdb39096919ab82572d9b020b18fb98d4e2bd2f8b2c",
+    "sourceLicense": "arXiv.org perpetual non-exclusive license",
+    "sourceLicenseUrl": "https://info.arxiv.org/help/license/index.html#licenses-available",
+    "mathCount": 105,
+    "figures": [
+      {
+        "source": "2611.17941v1/fig01.svg",
+        "file": "assets/figures/peq-fig01.svg",
+        "sha256": "b5fd37e577d21996f46ae759340de5e2e502f607c06816eb0e62adeb703a62e5"
+      },
+      {
+        "source": "2611.17941v1/fig02.svg",
+        "file": "assets/figures/peq-fig02.svg",
+        "sha256": "fc4e5f864992d4b14b2b5acf410c7e9508fa80b896a9effc6c07b4eba9fcc6eb"
+      },
+      {
+        "source": "2611.17941v1/fig03.svg",
+        "file": "assets/figures/peq-fig03.svg",
+        "sha256": "fc43e857ffd59becead52d7537ce4b5fb6cec0c0f7cc6abdb506bb155a91278c"
+      },
+      {
+        "source": "2611.17941v1/fig04.svg",
+        "file": "assets/figures/peq-fig04.svg",
+        "sha256": "a9d2df0a7e3e6b1a03903faa3f9ba8fec011c90ab31f253270e422e0fdb013cb"
+      },
+      {
+        "source": "2611.17941v1/fig05.svg",
+        "file": "assets/figures/peq-fig05.svg",
+        "sha256": "7d7cab8f737d5f55926712a6b484576732f566f9e15a47028b1c21b2ff862a92"
+      },
+      {
+        "source": "2611.17941v1/fig06.svg",
+        "file": "assets/figures/peq-fig06.svg",
+        "sha256": "4ad330d537b53bb05819fad6864d9497507a01f07c9a941bda4c65af12944589"
+      }
+    ],
+    "urlSlug": "benchmarking-superconducting-quantum-processors-with-percolating-entanglement-quality"
   }
 ]

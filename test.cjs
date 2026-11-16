@@ -12,7 +12,7 @@ const audit = JSON.parse(fs.readFileSync('docs/math-audit.json', 'utf8'));
 const pageFor = slug => `${provenance.find(p => p.slug === slug).urlSlug}.html`;
 const expectedPages = ['index.html', ...provenance.map(p => `${p.urlSlug}.html`)].sort();
 const allPages = [...new Set([...expectedPages, ...provenance.map(p => `${p.slug}.html`)])].sort();
-assert.deepEqual(fs.readdirSync('docs').filter(f => f.endsWith('.html')).sort(), allPages, 'Only portfolio, three reading editions, and compatibility redirects');
+assert.deepEqual(fs.readdirSync('docs').filter(f => f.endsWith('.html')).sort(), allPages, 'Only portfolio, reading editions, and compatibility redirects');
 const documents = new Map(expectedPages.map(file => [file, parseHTML(fs.readFileSync('docs/' + file, 'utf8')).document]));
 const index = documents.get('index.html');
 // Individual reading editions stay crawlable but are excluded from search indexes.
@@ -31,14 +31,14 @@ assert.equal(index.querySelector('title').textContent, 'Research Portfolio · Ak
 assert.equal(index.querySelector('.home-link').textContent, 'Akinori Machino');
 assert.equal(index.querySelector('main h1').textContent, 'Research Articles');
 const allCards = [...index.querySelectorAll('.paper-list section')];
-const cards = allCards.slice(0,3);
-assert.equal(allCards.length,4);
-assert.equal(allCards[3].querySelectorAll('a').length,0,'Conference entry is metadata only');
+const cards = allCards.slice(0,4);
+assert.equal(allCards.length,5);
+assert.equal(allCards[4].querySelectorAll('a').length,0,'Conference entry is metadata only');
 assert(!index.querySelector('a[href="qce26.html"]'));
-assert(allCards[3].textContent.includes('10.1109/QCE68830.2026.10307'));
-assert(allCards[3].textContent.includes('Not yet resolving'));
-assert.equal(allCards[3].querySelector('.paper-authors').textContent,cards[1].querySelector('.paper-authors').textContent);
-assert.equal(cards.length, 3);
+assert(allCards[4].textContent.includes('10.1109/QCE68830.2026.10307'));
+assert(allCards[4].textContent.includes('Not yet resolving'));
+assert.equal(allCards[4].querySelector('.paper-authors').textContent,cards[0].querySelector('.paper-authors').textContent);
+assert.equal(cards.length, 4);
 for (const card of cards) {
   assert.equal(card.querySelector('.paper-authors').getAttribute('translate'), 'no');
   assert.equal(card.querySelector('.paper-authors strong').textContent, 'Akinori Machino');
@@ -48,11 +48,13 @@ for (const card of cards) {
   assert.match(card.querySelector('.paper-meta').textContent, /arXiv preprint|Physical Review Research/);
   assert.equal(card.querySelectorAll('p:not(.paper-doi)').length, 3, 'Bibliography only; no summary');
 }
-assert.equal(cards[0].querySelectorAll('a[href^="https://doi.org/"]').length, 0, 'Pending DOI is not advertised');
-assert.equal(cards[1].querySelector('a[href^="https://doi.org/"]').getAttribute('href'), 'https://doi.org/10.48550/arXiv.2606.13010');
-assert.equal(cards[2].querySelector('a[href^="https://doi.org/"]').getAttribute('href'), 'https://doi.org/10.1103/xw1s-dt16');
-assert.match(cards[2].querySelector('.paper-authors').textContent, /^Ryo Matsuda, Ryutaro Ohira/);
+assert.equal(cards[0].querySelector('a[href^="https://doi.org/"]').getAttribute('href'), 'https://doi.org/10.48550/arXiv.2611.17941');
+assert.equal(cards[1].querySelectorAll('a[href^="https://doi.org/"]').length, 0, 'Pending DOI is not advertised');
+assert.equal(cards[2].querySelector('a[href^="https://doi.org/"]').getAttribute('href'), 'https://doi.org/10.48550/arXiv.2606.13010');
+assert.equal(cards[3].querySelector('a[href^="https://doi.org/"]').getAttribute('href'), 'https://doi.org/10.1103/xw1s-dt16');
+assert.match(cards[3].querySelector('.paper-authors').textContent, /^Ryo Matsuda, Ryutaro Ohira/);
 const expectedAuthorLists = [
+  ["Akinori Machino", "Kazuhisa Ogawa", "Takefumi Miyoshi", "Hidehisa Shiomi", "Shinichi Morisaka", "Ryo Matsuda", "Nilton F. G. Filho", "Koichiro Ban", "Takafumi Miyanaga", "Keisuke Koike", "Ryutaro Ohira", "Toshi Sumida", "Yoshinori Kurimoto", "Yuuya Sugita", "Yosuke Ito", "Yasunari Suzuki", "Peter A. Spring", "Shiyu Wang", "Hiroto Mukai", "Arvind Mamgain", "Shuhei Tamate", "Yutaka Tabuchi", "Yasunobu Nakamura", "Makoto Negoro"],
   [
     "Akinori Machino",
     "Kazuhisa Ogawa",
@@ -171,6 +173,8 @@ function scientificText(document) {
   const article = document.querySelector('article').cloneNode(true);
   for (const element of article.querySelectorAll('.rendered-math,.fallback-math,.semantic-unit,math,script,summary,img,object,.ltx_authors,.paper-author-header,.paper-affiliations,.paper-contact-notes,.ltx_title > .ltx_tag')) element.remove();
   // Ignore only the confirmed REVTeX sample identifier in the reading edition.
+  // The PEQ Table I note is shown once below the table; the source notes stay in their cells.
+  for (const note of article.querySelectorAll('.table-note')) note.remove();
   for (const note of article.querySelectorAll('.ltx_pubnotes_meta')) if (note.textContent.replace(/\s+/g,' ').trim() === 'Preprint: APS/123-QED') note.remove();
   // Normalize the approved standalone heading punctuation change.
   for (const heading of article.querySelectorAll('.ltx_title_acknowledgements')) {
@@ -243,8 +247,8 @@ for (const paper of provenance) {
   const copyScripts = output.querySelectorAll(`script[src="assets/katex/copy-tex.min.js?v=${sha256(fs.readFileSync(require.resolve('katex/dist/contrib/copy-tex.min.js'))).slice(0,12)}"]`);
   assert.equal(copyScripts.length, 1, 'Each paper loads the versioned source-TeX copy handler once');
   assert(copyScripts[0].hasAttribute('defer'));
-  assert.equal(output.querySelectorAll('figure.table-single').length, ({bswap:3,qubex:2,matsuda:1})[paper.slug]);
-  assert.equal(output.querySelectorAll('figure.table-wide').length, ({bswap:0,qubex:2,matsuda:1})[paper.slug]);
+  assert.equal(output.querySelectorAll('figure.table-single').length, ({bswap:3,qubex:2,matsuda:1,peq:1})[paper.slug]);
+  assert.equal(output.querySelectorAll('figure.table-wide').length, ({bswap:0,qubex:2,matsuda:1,peq:1})[paper.slug]);
   for(const table of source.querySelectorAll('figure.ltx_table')){
     const actual=output.getElementById(table.id);
     assert.equal(actual.querySelectorAll('td').length,table.querySelectorAll('td').length);
@@ -291,7 +295,7 @@ for (const paper of provenance) {
     assert(Number(img.getAttribute('width')) > 0 && Number(img.getAttribute('height')) > 0, `Intrinsic figure dimensions: ${figure.file}`);
   }
 }
-assert.deepEqual(audit.total, {math:1424, converted:1419, repaired:12, nativeFallbacks:2, semanticUnits:3});
+assert.deepEqual(audit.total, {math:1529, converted:1524, repaired:12, nativeFallbacks:2, semanticUnits:3});
 assert.equal(repairs.length, 12);
 assert.deepEqual(audit.papers.flatMap(p => p.normalizations.map(f => f.id)), ['S4.T1.m8','S4.T1.m10','A3.SS4.p1.m4']);
 const readerCss = fs.readFileSync('docs/assets/reader.css','utf8');
@@ -325,7 +329,7 @@ for (const file of [pageFor("bswap"),pageFor("qubex")]) {
  assert(![...document.querySelectorAll(".topbar a")].some(a=>a.getAttribute("href")===other), `${file}: no cross-paper navigation`);
 }
 
-assert.deepEqual(audit.papers.map(p=>p.layoutAdjustments.length), [47,1,0]);
+assert.deepEqual(audit.papers.map(p=>p.layoutAdjustments.length), [47,1,0,0]);
 for(const paper of audit.papers){
  const doc=documents.get(pageFor(paper.paper));
  for(const item of paper.layoutAdjustments){
@@ -336,7 +340,7 @@ for(const paper of audit.papers){
 }
 assert(readerCss.includes('article .katex{text-align-last:auto}'));
 
-for (const [paper,singles,wides] of [['bswap',15,3],['qubex',15,4],['matsuda',2,6]]) {
+for (const [paper,singles,wides] of [['bswap',15,3],['qubex',15,4],['matsuda',2,6],['peq',2,4]]) {
  const doc=documents.get(pageFor(paper));
  assert.equal(doc.querySelectorAll('figure.figure-single').length,singles);
  assert.equal(doc.querySelectorAll('figure.figure-wide').length,wides);
@@ -344,13 +348,24 @@ for (const [paper,singles,wides] of [['bswap',15,3],['qubex',15,4],['matsuda',2,
  assert(!doc.querySelector('.figure-float'));
 }
 
+const peq = documents.get(pageFor('peq'));
+const peqNotes = [...peq.querySelectorAll('[id="S4.T1"] .ltx_role_footnote')];
+assert.equal(peqNotes.length, 4);
+for (const note of peqNotes) assert(note.querySelector('.ltx_note_outer').hasAttribute('hidden'));
+const peqTableNote = peq.querySelectorAll('[id="S4.T1"] > .table-note');
+assert.equal(peqTableNote.length, 1);
+const peqExpected = peqNotes[0].querySelector('.ltx_note_content').cloneNode(true);
+for (const tag of peqExpected.querySelectorAll('.ltx_tag_note')) tag.remove();
+assert.equal(peqTableNote[0].textContent.replace(/\s+/g,' ').trim(), peqExpected.textContent.replace(/\s+/g,' ').trim());
+assert.match(peqTableNote[0].textContent, /Calculated from the negativity values extracted from the readout-error-mitigated plots/);
+
 // Static responsive thresholds; rendered viewport QA is a separate check.
 require('./layout-test.cjs');
 
 require('./header-scroll-test.cjs');
 
 const matsuda = documents.get(pageFor('matsuda'));
-assert.equal(cards[2].querySelector(`a[href="${pageFor('matsuda')}"]`).textContent, 'HTML');
+assert.equal(cards[3].querySelector(`a[href="${pageFor('matsuda')}"]`).textContent, 'HTML');
 assert(matsuda.querySelector('.notice.edition-note').textContent.includes('HTML based on'));
 assert(!matsuda.querySelector('.edition-note').textContent.includes('not the publisher'));
 assert.equal(matsuda.querySelectorAll('.ltx_role_thanks').length, 2);
@@ -370,16 +385,16 @@ assert.equal(matsuda.querySelectorAll(".ltx_pubnotes_meta").length,0);
 assert(fs.readFileSync("sources/matsuda.html","utf8").includes("APS/123-QED"));
 
 assert.equal(index.querySelectorAll('.paper-links a[href^="https://doi.org/"]').length, 0);
-assert.equal(index.querySelectorAll('.paper-doi a').length, 2);
+assert.equal(index.querySelectorAll('.paper-doi a').length, 3);
 for (const card of cards) assert.equal(card.querySelector('.paper-links a[href$=".html"]').textContent, "HTML");
 
 // PDF navigation is intentionally delegated to the linked arXiv record.
-assert.equal(index.querySelectorAll('.paper-links a').length, 7);
+assert.equal(index.querySelectorAll('.paper-links a').length, 9);
 for (const a of index.querySelectorAll('.paper-links a')) assert.notEqual(a.textContent, "PDF");
-for (const slug of ["bswap", "qubex", "matsuda"]) {
+for (const slug of ["bswap", "qubex", "matsuda", "peq"]) {
  const nav=documents.get(pageFor(slug)).querySelector(".topbar > nav");
  assert.equal(nav.querySelectorAll('a[href*="/pdf/"]').length,0);
  assert(nav.querySelector('a[href^="https://arxiv.org/abs/"]'));
 }
 
-assert.deepEqual([...cards[2].querySelectorAll(".paper-links a")].map(a=>a.textContent), ["HTML", "arXiv", "Publisher"]);
+assert.deepEqual([...cards[3].querySelectorAll(".paper-links a")].map(a=>a.textContent), ["HTML", "arXiv", "Publisher"]);

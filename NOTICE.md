@@ -18,6 +18,12 @@ The source snapshots contain the article element extracted from the public HTML.
 - This reading edition includes the arXiv supplementary material. It is not the publisher’s version of record, Physical Review Research 8, L012003 (2026), https://doi.org/10.1103/xw1s-dt16.
 - Original article text, initialed author names, affiliations, equal-contribution notes, 204 TeX/MathML expressions, eight figure images and two tables are retained. Two unsupported color-macro expressions retain their original native MathML; their browser rendering requires visual verification.
 
+## Percolating entanglement quality reading edition
+
+- A. Machino et al., Benchmarking superconducting quantum processors with percolating entanglement quality: https://arxiv.org/html/2611.17941v1
+- Version 1, announced 16 November 2026; HTML and the six arXiv-generated SVG figures retrieved 16 November 2026. The source page displays the arXiv.org perpetual non-exclusive license.
+- Original article text, author names, affiliations, contact addresses, 105 TeX/MathML expressions, six figures and two tables are retained.
+
 ## Distributed display dependencies
 
 - KaTeX 0.19.0, copyright Khan Academy and contributors, MIT license: assets/LICENSE-KaTeX.txt. Only its generated output, CSS, and WOFF2 fonts are shipped to the browser.

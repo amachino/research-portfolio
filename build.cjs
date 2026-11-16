@@ -85,6 +85,23 @@ for (const paper of provenance) {
     wrap.appendChild(table);
   }
   require('./header-format.cjs')(document, article, paper.slug);
+  if (paper.slug === 'peq') {
+    // LaTeXML turns the table's single minipage footnote into one note per
+    // marked cell. Keep every source note in place but hidden, and show its
+    // text once below the table, as in the PDF.
+    const table = article.querySelector('[id="S4.T1"]');
+    const notes = [...table.querySelectorAll('.ltx_note.ltx_role_footnote')];
+    const text = note => note.querySelector('.ltx_note_content').textContent.replace(/\s+/g, ' ').trim();
+    if (notes.length !== 4 || new Set(notes.map(text)).size !== 1) throw new Error('Unexpected Table I notes');
+    for (const note of notes) note.querySelector('.ltx_note_outer').setAttribute('hidden', '');
+    const shown = notes[0].querySelector('.ltx_note_content').cloneNode(true);
+    for (const tag of shown.querySelectorAll('.ltx_tag_note')) tag.remove();
+    for (const node of [shown, ...shown.querySelectorAll('[id]')]) node.removeAttribute('id');
+    const note = document.createElement('p');
+    note.className = 'ltx_note_content table-note';
+    note.innerHTML = shown.innerHTML.trim();
+    table.querySelector('.table-scroll').after(note);
+  }
   const figurePlan = figureLayout.papers[paper.slug];
   for (const figure of figurePlan.figures) {
     const node = article.querySelector(`[id="${figure.html_id}"]`);
@@ -99,6 +116,12 @@ for (const paper of provenance) {
     node.classList.add(table.classification==='single-column'?'table-single':'table-wide');
     if(table.classification==='single-column' && [...node.querySelectorAll('tr')].some(row=>row.querySelectorAll('td,th').length>=7))node.classList.add('table-dense');
     node.setAttribute('data-original-column-span',table.classification==='single-column'?'1':'2');
+  }
+  if (paper.slug === 'peq') {
+    // Table I fits one PDF column only in the PDF's compact type; in the reading
+    // edition its six columns overflow the float, so it is shown full width.
+    const node = article.querySelector('[id="S4.T1"]');
+    node.classList.replace('table-single', 'table-wide');
   }
   const titleNode = article.querySelector('h1').cloneNode(true);
   for (const br of titleNode.querySelectorAll('br')) br.replaceWith(document.createTextNode(' '));

@@ -507,11 +507,24 @@
         }
       ],
       "layoutAdjustments": []
+    },
+    {
+      "paper": "peq",
+      "source": "https://arxiv.org/html/2611.17941v1",
+      "mathCount": 105,
+      "converted": 105,
+      "repaired": 0,
+      "nativeFallbacks": 0,
+      "semanticUnits": 0,
+      "normalizations": [],
+      "repairs": [],
+      "fallbacks": [],
+      "layoutAdjustments": []
     }
   ],
   "total": {
-    "math": 1424,
-    "converted": 1419,
+    "math": 1529,
+    "converted": 1524,
     "repaired": 12,
     "nativeFallbacks": 2,
     "semanticUnits": 3

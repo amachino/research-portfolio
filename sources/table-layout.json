@@ -854,6 +854,45 @@
         "inspected": false,
         "note": "PDF geometry extracted programmatically; browser layout review pending."
       }
+    },
+    "peq": {
+      "arxiv_id": "2611.17941v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.17941v1",
+      "source_html_sha256": "997211b120985712f0a113504a76b2ad2a52b40486d2cd32cc21b1e3a678945d",
+      "classification_basis": "Original PDF Form XObject bounding boxes transformed by their page placement matrices, and table rule extents.",
+      "tables": [
+        {
+          "html_id": "S4.T1",
+          "classification": "single-column",
+          "pdf_page": 5,
+          "caption": "Table 1: Entanglement yield (EY) at zero negativity cutoff and percolating entanglement quality (PEQ) across processors. Counts cover the full chip design.",
+          "confidence": "high",
+          "table_rule_bounds_pt": [
+            317.01,
+            94.81,
+            562.1,
+            170.43
+          ]
+        },
+        {
+          "html_id": "S4.T2",
+          "classification": "single-column",
+          "pdf_page": 5,
+          "caption": "Table 2: Quantities characterized by quantum-processor benchmarks.",
+          "confidence": "high",
+          "table_rule_bounds_pt": [
+            317.01,
+            237.06,
+            562.1,
+            329.76
+          ]
+        }
+      ],
+      "pdf_sha256": "99a00430b556cfc6a179581ead0dde862ad23b80a6b3dd4af1bf67aeaa8e8b1d",
+      "visual_verification": {
+        "inspected": false,
+        "note": "PDF geometry extracted programmatically; browser layout review pending."
+      }
     }
   },
   "ambiguities": [],

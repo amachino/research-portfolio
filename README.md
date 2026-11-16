@@ -4,11 +4,11 @@ Personal research site: [published portfolio](https://amachino.github.io/researc
 
 Start/resume work: [STATUS](STATUS.md). Product direction: [PRODUCT](PRODUCT.md), [ROADMAP](ROADMAP.md), [ARCHITECTURE](ARCHITECTURE.md). Individual tasks and progress live in the maintainer's task tracker; draft PRs review code changes.
 
-Three responsive reading editions of quantum computing papers, with JavaScript KaTeX run **at build time**. The public site contains only an index and the recommended reader for each paper:
+Four responsive reading editions of quantum computing papers, with JavaScript KaTeX run **at build time**. The public site contains only an index and the recommended reader for each paper:
 
 - `docs/index.html`
-- Three title-derived `.html` reading editions (URLs are recorded as `urlSlug` in `sources/provenance.json`)
-- Compatibility redirect pages at `docs/bswap.html`, `docs/qubex.html`, and `docs/matsuda.html`
+- Four title-derived `.html` reading editions (URLs are recorded as `urlSlug` in `sources/provenance.json`)
+- Compatibility redirect pages at `docs/bswap.html`, `docs/qubex.html`, and `docs/matsuda.html`, plus the internal-ID alias `docs/peq.html` generated for the PEQ edition
 
 The Matsuda edition remains arXiv v2, including supplementary material; it is not the publisher’s version of record.
 
@@ -66,16 +66,17 @@ QCE conference bibliographic metadata still has no HTML reading edition.
 
 ## Input and rendering provenance
 
-This is an **arXiv HTML → build-time KaTeX → static HTML** pipeline. It does not compile the authors' LaTeX projects. `sources/bswap.html`, `sources/qubex.html`, and `sources/matsuda.html` are article-only snapshots extracted from the versioned public arXiv HTML; `sources/provenance.json` records source URLs, hashes, license labels, and immutable figure mappings. Source scientific text and units are not edited.
+This is an **arXiv HTML → build-time KaTeX → static HTML** pipeline. It does not compile the authors' LaTeX projects. `sources/bswap.html`, `sources/qubex.html`, `sources/matsuda.html`, and `sources/peq.html` are article-only snapshots extracted from the versioned public arXiv HTML; `sources/provenance.json` records source URLs, hashes, license labels, and immutable figure mappings. Source scientific text and units are not edited.
 
 KaTeX consumes each original TeX annotation. Two conservative structural compatibility rules handle seven redundant quantity delimiters and four local degree macros: the complete supported TeX grammar must agree with the source MathML number, unit semantics, and optional relation. No paper name or node ID participates in these rules. Per-render degree macros never alter the source or leak into later expressions. One reviewed cases-row-spacing adjustment remains an explicitly isolated, exact-source-guarded legacy adapter; its general layout equivalence is not established. Generated accessible annotations retain the original TeX verbatim. Three unsupported simple unit expressions use semantic HTML text through a conservative, versioned SI-unit normalizer; the original MathML and TeX remain unchanged in a hidden source node.
 
 - bSWAP: 895 expressions, 895 KaTeX renders, 1 rendering-only repair, 0 native fallbacks
 - QuBE/Qubex: 325 expressions, 322 KaTeX renders, 11 rendering-only repairs, 3 semantic HTML unit normalizations, 0 native fallbacks
 - Matsuda: 204 expressions, 202 KaTeX renders, 0 repairs, 2 original native MathML fallbacks for unsupported color macros
-- Total: 1,424 expressions, 1,419 KaTeX renders, 12 repairs, 3 semantic HTML unit normalizations, 2 native fallbacks
+- PEQ: 105 expressions, 105 KaTeX renders, 0 repairs, 0 native fallbacks
+- Total: 1,529 expressions, 1,524 KaTeX renders, 12 repairs, 3 semantic HTML unit normalizations, 2 native fallbacks
 
-Counts demonstrate conversion coverage, not mathematical or cross-browser visual equivalence. Native MathML appearance remains browser-dependent. The test suite checks local links/assets/fragments, duplicate and preserved IDs, source text and all original TeX annotations, figure integrity/intrinsics, exact math counts, repairs, fallback preservation, and the four-content-page plus three-redirect publication boundary.
+Counts demonstrate conversion coverage, not mathematical or cross-browser visual equivalence. Native MathML appearance remains browser-dependent. The test suite checks local links/assets/fragments, duplicate and preserved IDs, source text and all original TeX annotations, figure integrity/intrinsics, exact math counts, repairs, fallback preservation, and the five-content-page plus four-redirect publication boundary.
 
 ## GitHub Pages
 

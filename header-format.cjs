@@ -42,6 +42,21 @@ const manifests = {
       ['Makoto Negoro', [1, 2, 3, 5], '¶', 'negoro.makoto.qiqb@osaka-u.ac.jp']
     ],
     contactLabel: ''
+  },
+  peq: {
+    sourcePdf: 'https://arxiv.org/pdf/2611.17941v1',
+    affiliations: ['engineeringScience', 'quantumBiology', 'informationScience', 'quel', 'etrees', 'riken', 'tokyo'].map(key => institutions[key]),
+    authors: [
+      ['Akinori Machino', [1, 2], '∗', 'akinori.machino@qiqb.osaka-u.ac.jp'],
+      ['Kazuhisa Ogawa', [2, 3]], ['Takefumi Miyoshi', [2, 4, 5]], ['Hidehisa Shiomi', [2]],
+      ['Shinichi Morisaka', [2, 4]], ['Ryo Matsuda', [1, 2]], ['Nilton F. G. Filho', [1, 2]],
+      ['Koichiro Ban', [3]], ['Takafumi Miyanaga', [2]], ['Keisuke Koike', [5]],
+      ['Ryutaro Ohira', [4]], ['Toshi Sumida', [4]], ['Yoshinori Kurimoto', [4]], ['Yuuya Sugita', [4]],
+      ['Yosuke Ito', [4]], ['Yasunari Suzuki', [6, 2]], ['Peter A. Spring', [6]], ['Shiyu Wang', [6]],
+      ['Hiroto Mukai', [7, 6]], ['Arvind Mamgain', [6]], ['Shuhei Tamate', [6]], ['Yutaka Tabuchi', [6, 2]],
+      ['Yasunobu Nakamura', [6, 7]], ['Makoto Negoro', [1, 2, 3], '†', 'negoro.makoto.qiqb@osaka-u.ac.jp']
+    ],
+    contactLabel: 'Contact author:'
   }
 };
 const normalize = value => value.replace(/\s+/g, ' ').trim();

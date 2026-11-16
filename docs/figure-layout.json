@@ -1869,6 +1869,98 @@
         "inspected": false,
         "note": "PDF geometry extracted programmatically; browser layout review pending."
       }
+    },
+    "peq": {
+      "arxiv_id": "2611.17941v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.17941v1",
+      "source_html_sha256": "997211b120985712f0a113504a76b2ad2a52b40486d2cd32cc21b1e3a678945d",
+      "classification_basis": "Original PDF Form XObject bounding boxes transformed by their page placement matrices, and table rule extents.",
+      "groups": [],
+      "pdf_sha256": "99a00430b556cfc6a179581ead0dde862ad23b80a6b3dd4af1bf67aeaa8e8b1d",
+      "visual_verification": {
+        "inspected": false,
+        "note": "PDF geometry extracted programmatically; browser layout review pending."
+      },
+      "figures": [
+        {
+          "html_id": "S2.F1",
+          "classification": "single-column",
+          "pdf_page": 2,
+          "caption": "Figure 1: Chip-wide graph-state preparation. (a) Edge coloring of an illustrative 3×3 square lattice. Edges of the same color share no vertex, allowing the corresponding CZ gates to operate in parallel. (b) Corresponding quantum circuit: Hadamard gates act on all qubits initialized in |0⟩, followed by four CZ layers. Connected dots denote CZ gates, and shading groups the gates applied in parallel. The four-layer construction also extends to larger square lattices.",
+          "confidence": "high",
+          "image_bounds_pt": [
+            317.01,
+            52.07,
+            562.09,
+            328.24
+          ]
+        },
+        {
+          "html_id": "S2.F2",
+          "classification": "single-column",
+          "pdf_page": 3,
+          "caption": "Figure 2: Parallel negativity measurement. (a) Periodic strong edge coloring of a 4×4 square lattice, partitioning its edges into eight measurement groups. (b) Four target pairs in the blue group measured in parallel. The state of each pair is reconstructed from quantum state tomography conditioned on the Z-measurement outcomes of its spectators.",
+          "confidence": "high",
+          "image_bounds_pt": [
+            54.0,
+            52.07,
+            299.08,
+            224.23
+          ]
+        },
+        {
+          "html_id": "S2.F3",
+          "classification": "two-column",
+          "pdf_page": 4,
+          "caption": "Figure 3: Entanglement map of the 64-qubit square-lattice processor [15]. (a) Measured negativities 𝒩, with gray dotted links for defect couplings without negativity data. (b) Negativities in descending order, with one-standard-deviation error bars. PEQ uses all 112 designed couplings. At pc=0.5, the 56th coupling determines the cutoff α∗, marked with a green circle, and PEQ =0.42.",
+          "confidence": "high",
+          "image_bounds_pt": [
+            54.0,
+            52.07,
+            562.09,
+            245.03
+          ]
+        },
+        {
+          "html_id": "S4.F4",
+          "classification": "two-column",
+          "pdf_page": 6,
+          "caption": "Figure 4: Finite-size spanning probabilities on (a) square and (b) heavy-hex lattices. Legends give the number of vertices. Error bars show the standard error and are smaller than the markers. Vertical dotted lines mark the infinite-lattice thresholds.",
+          "confidence": "high",
+          "image_bounds_pt": [
+            54.0,
+            52.07,
+            562.09,
+            202.71
+          ]
+        },
+        {
+          "html_id": "S4.F5",
+          "classification": "two-column",
+          "pdf_page": 7,
+          "caption": "Figure 5: Periodic long-range couplings and PEQ comparison. (a) Blue curves show added couplings for the four green sites of a 2×2 cell, which is periodically repeated to compose a lattice for the gross code. (b) Large-lattice-limit PEQ of the square lattice and the lattice with added long-range couplings, assuming a uniform negativity distribution on [0,1/2].",
+          "confidence": "high",
+          "image_bounds_pt": [
+            54.0,
+            53.45,
+            562.09,
+            204.88
+          ]
+        },
+        {
+          "html_id": "S4.F6",
+          "classification": "two-column",
+          "pdf_page": 7,
+          "caption": "Figure 6: Device parameters and gate fidelities on the 8×8 lattice: (a) qubit frequency, (b) readout frequency, (c) T1, (d) T2,echo, (e) single-qubit average gate fidelity, and (f) RZ​X​(π/2) gate fidelity. Gray cells indicate unavailable values or failed calibrations. Couplings are shown only where gate-fidelity values are available.",
+          "confidence": "high",
+          "image_bounds_pt": [
+            54.0,
+            261.17,
+            562.09,
+            673.62
+          ]
+        }
+      ]
     }
   }
 }
