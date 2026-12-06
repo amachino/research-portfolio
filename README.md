@@ -125,3 +125,22 @@ the original PNG photograph; Figure 18 remains an HTML table. The remaining
 figures, source HTML, numbering, captions and links are unchanged. This bounded
 asset update is independent of the shared reader migration; figure conversion
 remains separate from the reader build.
+
+## Build the Cloudflare deployment bundle
+
+The production homepage and portfolio are staged together for the existing
+`amachino-site` Worker. The pack step only needs Node and the committed browser
+assets; it does not need credentials for the private Leaf source repository.
+
+```sh
+node scripts/prepare-amachino.cjs
+npx wrangler@4 deploy --dry-run --config wrangler.jsonc
+```
+
+For a real release, use an authorized Cloudflare deployment identity. Upload
+the candidate with `npx wrangler@4 versions upload --config wrangler.jsonc`,
+verify its preview if available, and promote that exact version with
+`npx wrangler@4 versions deploy <version-id>@100% --config wrangler.jsonc`.
+Record the previously active version first. Verify the homepage, portfolio
+and representative paper/assets on the custom domain before moving legacy
+links. Do not change DNS or enable automatic production promotion here.

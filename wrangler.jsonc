@@ -1,0 +1,10 @@
+{
+  "name": "amachino-site",
+  "account_id": "a63313654a2d92d770c03e35cc2d23f0",
+  "compatibility_date": "2026-12-06",
+  "assets": {
+    "directory": "./dist-amachino",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
