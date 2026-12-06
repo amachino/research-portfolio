@@ -27,6 +27,9 @@ for (const paper of provenance) {
   assert.equal(page.querySelector('link[rel="canonical"]'), null, 'No canonical override');
 }
 
+assert.equal(index.querySelector('link[rel=canonical]').getAttribute('href'), 'https://amachino.com/research-portfolio/');
+assert.equal(cardsPublisherHref(), 'https://ieeexplore.ieee.org/document/11815810');
+function cardsPublisherHref() { return index.querySelector('a[href^="https://ieeexplore.ieee.org/document/"]')?.getAttribute('href'); }
 assert.equal(index.querySelector('title').textContent, 'Research Portfolio · Akinori Machino');
 assert.equal(index.querySelector('.home-link').textContent, 'Akinori Machino');
 assert.equal(index.querySelector('main h1').textContent, 'Research Articles');
@@ -45,12 +48,12 @@ for (const card of cards) {
   assert.equal(card.querySelector('.paper-authors strong').getAttribute('style'), null, 'Author emphasis uses bold only');
   assert(!card.querySelector('.paper-authors').textContent.includes('et al.'), 'All authors are shown');
   assert.equal(card.querySelector('time').getAttribute('datetime'), '2026');
-  assert.match(card.querySelector('.paper-meta').textContent, /arXiv preprint|Physical Review Research/);
+  assert.match(card.querySelector('.paper-meta').textContent, /arXiv preprint|Physical Review Research|IEEE Transactions on Quantum Engineering/);
   assert.equal(card.querySelectorAll('p:not(.paper-doi)').length, 3, 'Bibliography only; no summary');
 }
 assert.equal(cards[0].querySelector('a[href^="https://doi.org/"]').getAttribute('href'), 'https://doi.org/10.48550/arXiv.2611.17941');
 assert.equal(cards[1].querySelectorAll('a[href^="https://doi.org/"]').length, 0, 'Pending DOI is not advertised');
-assert.equal(cards[2].querySelector('a[href^="https://doi.org/"]').getAttribute('href'), 'https://doi.org/10.48550/arXiv.2606.13010');
+assert.equal(cards[2].querySelector('a[href^="https://doi.org/"]').getAttribute('href'), 'https://doi.org/10.1109/TQE.2026.3757868');
 assert.equal(cards[3].querySelector('a[href^="https://doi.org/"]').getAttribute('href'), 'https://doi.org/10.1103/xw1s-dt16');
 assert.match(cards[3].querySelector('.paper-authors').textContent, /^Ryo Matsuda, Ryutaro Ohira/);
 const expectedAuthorLists = [
@@ -138,6 +141,10 @@ for (const [file, document] of documents) {
     for (const attr of ['src','href','data']) {
       const url = element.getAttribute(attr);
       if (url) {
+        if (file === 'index.html' && attr === 'href' && element.tagName === 'LINK' && element.getAttribute('rel') === 'canonical') {
+          assert.equal(url, 'https://amachino.com/research-portfolio/');
+          continue;
+        }
         if (attr !== 'href' || element.tagName === 'LINK') assert(!/^(https?:|\/\/)/.test(url), `${file}: external runtime asset`);
         local(url, file);
       }
@@ -386,10 +393,10 @@ assert(fs.readFileSync("sources/matsuda.html","utf8").includes("APS/123-QED"));
 
 assert.equal(index.querySelectorAll('.paper-links a[href^="https://doi.org/"]').length, 0);
 assert.equal(index.querySelectorAll('.paper-doi a').length, 3);
-for (const card of cards) assert.equal(card.querySelector('.paper-links a[href$=".html"]').textContent, "HTML");
+for (const [i, card] of cards.entries()) assert.equal(card.querySelector('.paper-links a[href$=".html"]').textContent, i===2 ? "HTML (arXiv version)" : "HTML");
 
 // PDF navigation is intentionally delegated to the linked arXiv record.
-assert.equal(index.querySelectorAll('.paper-links a').length, 9);
+assert.equal(index.querySelectorAll('.paper-links a').length, 10);
 for (const a of index.querySelectorAll('.paper-links a')) assert.notEqual(a.textContent, "PDF");
 for (const slug of ["bswap", "qubex", "matsuda", "peq"]) {
  const nav=documents.get(pageFor(slug)).querySelector(".topbar > nav");

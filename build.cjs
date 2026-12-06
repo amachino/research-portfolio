@@ -140,7 +140,7 @@ for (const paper of provenance) {
 
 // Shared Leaf writes the reader UI, local fonts, official copy-tex and licenses.
 copy('paper-redirect.js', 'docs/assets/paper-redirect.js');
-fs.writeFileSync('docs/index.html', updateIndexLinks(fs.readFileSync('index.html', 'utf8'), provenance).replace('<!-- reader-settings -->', settingsMarkup).replace('assets/reader.css', `assets/reader.css?v=${readerCssVersion}`).replace('assets/settings.js', `assets/settings.js?v=${readerSettingsVersion}`));
+fs.writeFileSync('docs/index.html', updateIndexLinks(fs.readFileSync('index.html', 'utf8'), provenance).replace('</head>', '<link rel="canonical" href="https://amachino.com/research-portfolio/"></head>').replace('<!-- reader-settings -->', settingsMarkup).replace('assets/reader.css', `assets/reader.css?v=${readerCssVersion}`).replace('assets/settings.js', `assets/settings.js?v=${readerSettingsVersion}`));
 copy('NOTICE.md', 'docs/NOTICE.md');
 copy('sources/figure-layout.json', 'docs/figure-layout.json');
 copy('sources/table-layout.json', 'docs/table-layout.json');
