@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Akinori Machino studies superconducting qubit control and builds software for experiments and technical communication.">
+<link rel="canonical" href="https://amachino.com/">
+<title>Akinori Machino — Research &amp; Software</title>
+<style>
+:root{color-scheme:light;--paper:#faf9f5;--ink:#201f1c;--muted:#565852;--line:#d9d9d0;--accent:#244d3b;--wash:#eef1e9;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--serif:Iowan Old Style,Palatino Linotype,Book Antiqua,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}
+a{color:inherit;text-underline-offset:.27em}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:2px}
+a:hover{text-decoration-color:var(--accent)}
+.shell{width:min(1120px,calc(100% - 112px));margin-inline:auto}
+.skip{position:fixed;top:12px;left:12px;transform:translateY(-180%);z-index:1;background:var(--paper);padding:8px 12px}
+.skip:focus{transform:none}
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);gap:16px}
+.wordmark{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:-.035em;text-decoration:none}
+.mark{width:16px;height:16px;color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:14px 24px;font-size:13px;color:var(--muted)}
+nav a,.footer-links a{text-decoration:none} nav a:hover,.footer-links a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);align-items:center;gap:45px;padding:clamp(54px,8vw,109px) 0 clamp(54px,7vw,93px);border-bottom:1px solid var(--line)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500}
+.eyebrow{font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.13em;color:var(--accent)}
+h1{font-size:clamp(56px,8.3vw,116px);line-height:.93;letter-spacing:-.076em;margin:20px 0 28px}
+.intro{font-size:clamp(16px,1.48vw,19px);line-height:1.65;color:var(--muted);max-width:36ch}
+.research-link{display:inline-flex;align-items:center;gap:18px;background:var(--accent);color:white;padding:10px 15px;margin-top:27px;min-height:44px;border-radius:3px;text-decoration:none;font-weight:600;font-size:14px}
+.research-link:hover{background:#163b2a}
+.hero-plate{display:block;width:100%;height:auto;max-width:400px;justify-self:end}
+.work{padding:43px 0 50px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-bottom:22px}
+h2{font-size:clamp(37px,4.5vw,53px);letter-spacing:-.055em;line-height:1.05}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.project{padding:25px 24px 26px 0;display:flex;flex-direction:column;align-items:flex-start}
+.project + .project{padding-left:28px;border-left:1px solid var(--line)}
+h3{font-size:32px;letter-spacing:-.045em;line-height:1.15;margin:9px 0}
+.project p{color:var(--muted);max-width:41ch;font-size:15px;margin-bottom:15px}
+.links{display:flex;flex-wrap:wrap;column-gap:17px;margin-top:auto}
+.links a{display:inline-flex;align-items:center;min-height:35px;gap:6px;font-size:14px;color:var(--accent);font-weight:600}
+.arr{font:13px var(--mono)}
+footer{border-top:1px solid var(--line);padding:20px 0 26px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;color:var(--muted);font-size:13px}
+.footer-links{display:flex;gap:10px 20px;flex-wrap:wrap}
+@media(max-width:850px){.shell{width:calc(100% - 64px)}.hero{gap:30px}}
+@media(max-width:620px){
+.shell{width:calc(100% - 36px)}.site-header{padding:15px 0}.site-header nav{gap:13px}
+.hero{grid-template-columns:1fr;padding:43px 0 31px;gap:26px}
+h1{font-size:clamp(52px,12vw,76px);margin:14px 0 20px}.research-link{margin-top:18px}
+.hero-plate{justify-self:start;width:min(100%,335px);max-height:170px}.work{padding:30px 0 32px}
+.projects{grid-template-columns:1fr}.project{padding:21px 0}.project + .project{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:360px){footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="site-header">
+<a class="wordmark" href="./" aria-label="amachino.com home">
+<svg class="mark" aria-hidden="true" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2" fill="currentColor"/><path d="M8 1v3m0 8v3M1 8h3m8 0h3" stroke="currentColor" stroke-width="1.2"/></svg>amachino.com</a>
+<nav aria-label="Main navigation"><a href="https://amachino.com/research-portfolio/">Research</a><a href="#software">Software</a></nav>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="name">
+<div>
+<p class="eyebrow">Quantum control &amp; software engineering</p>
+<h1 id="name">Akinori<br>Machino</h1>
+<p class="intro">I study how to control superconducting qubits and build software for experiments and technical communication.</p>
+<a class="research-link" href="https://amachino.com/research-portfolio/">Research portfolio <span class="arr" aria-hidden="true">→</span></a>
+</div>
+<svg class="hero-plate" aria-hidden="true" viewBox="0 0 400 302" fill="none">
+<defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse" x="25" y="35"><path d="M25 0H0v25" stroke="#cdd8ca" stroke-width=".7"/></pattern></defs>
+<rect x=".5" y=".5" width="399" height="301" rx="3" fill="#eef1e9" stroke="#cdd8ca"/>
+<rect x="25" y="35" width="350" height="220" fill="url(#grid)" stroke="#cdd8ca" stroke-width=".7"/>
+<path d="M25 145h350M200 35v220" stroke="#96a698" stroke-width=".8"/>
+<path d="M25 145C82 145 107 140 127 119C154 90 168 62 200 62C232 62 246 90 273 119C293 140 318 145 375 145M25 145C82 145 107 150 127 171C154 200 168 228 200 228C232 228 246 200 273 171C293 150 318 145 375 145" stroke="#93a594" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M25 145c8 0 10-2 14-2s7 4 12 4 7-9 12-9 7 15 12 15 7-24 12-24 7 37 12 37 7-54 12-54 7 73 12 73 7-97 12-97 7 117 12 117 7-137 12-137 7 151 12 151 7-160 12-160 7 166 12 166 7-166 12-166 7 160 12 160 7-151 12-151 7 137 12 137 7-117 12-117 7 97 12 97 7-73 12-73 7 54 12 54 7-37 12-37 7 24 12 24 7-15 12-15 7 9 12 9 7-4 12-4 7 2 16 2" stroke="#244d3b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M19 35h12m-6-6v12m344 214h12m-6-6v12" stroke="#244d3b" stroke-width="1"/>
+<g fill="#3f5c49" font-family="monospace" font-size="10" letter-spacing="1.5"><text x="25" y="281">CONTROL PULSE</text><text x="375" y="281" text-anchor="end">SCHEMATIC</text></g>
+</svg>
+</section>
+<section class="work" id="software" aria-labelledby="work-title">
+<div class="section-head"><h2 id="work-title">Software</h2></div>
+<div class="projects">
+<article class="project">
+<span class="eyebrow">Experiment toolkit</span>
+<h3>Qubex</h3>
+<p>A Python toolkit for running quantum control experiments and analyzing their results.</p>
+<div class="links"><a href="https://amachino.github.io/qubex/">Documentation <span class="arr" aria-hidden="true">↗</span></a><a href="https://github.com/amachino/qubex">Source <span class="arr" aria-hidden="true">↗</span></a></div>
+</article>
+<article class="project">
+<span class="eyebrow">Technical communication</span>
+<h3>Koma &amp; KomaDocs</h3>
+<p>A plain-text language for slides, and an editor that lets you work with the same deck in source or on the canvas.</p>
+<div class="links"><a href="https://komalang.org/">Koma language <span class="arr" aria-hidden="true">↗</span></a><a href="https://komadocs.com/">KomaDocs editor <span class="arr" aria-hidden="true">↗</span></a></div>
+</article>
+</div>
+</section>
+</main>
+<footer>
+<span>Akinori Machino</span>
+<div class="footer-links"><a href="https://github.com/amachino" rel="me">GitHub</a><a href="https://www.linkedin.com/in/amachino" rel="me">LinkedIn</a><a href="https://x.com/amachino" rel="me">X</a></div>
+</footer>
+</div>
+</body>
+</html>
